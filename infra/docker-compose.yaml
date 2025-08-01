@@ -1,0 +1,25 @@
+services:
+  mysqldb:
+    image: mysql:lts-oraclelinux8
+    container_name: mysql_container
+    restart: always
+    ports:
+      - 3307:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: multithread_process
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: phpmyadmin_container
+    restart: always
+    ports:
+      - 8000:80
+    environment:
+      PMA_HOST: mysqldb
+      PMA_PORT: 3306
+    depends_on:
+      - mysqldb

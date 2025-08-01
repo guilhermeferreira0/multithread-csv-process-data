@@ -1,0 +1,1 @@
+docker run --rm -d --name mysqldb -p 3307:3306 -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=multithread_process mysql:lts-oraclelinux8
